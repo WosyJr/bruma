@@ -27,6 +27,7 @@ domain, its own variables and its own volume.
 | `DISCORD_OFFICERS_WEBHOOK` | Optional. A second webhook, for a channel only officers can see. |
 | `DISCORD_WEBHOOK_A` … `DISCORD_WEBHOOK_F` | Optional. Up to six more channels. None of the webhook variables is needed any more: every channel's address can be pasted on `/discord` instead, where it is kept in `discord.json` on the volume and shown only masked. An address set on the site wins over the Railway variable for that slot. |
 | `SITE_URL` | Optional. The site's own address, e.g. `https://bruma.up.railway.app`, so Discord posts link back and carry portraits. Learned from the first visit if not set. |
+| `INN_ONLY` | On unless set to `off`. While on, only the Jerall View Inn and its ledger can be reached: every other hall is hidden and the closing date is passed over. `off` brings back the whole County, its closing with it (default 17 November 2026, set by `CLOSING_AT` or on the site). |
 | `TIMEZONE` | The clock the County keeps: the day on the banner, the ballad's one line a day, the Face of the Day and the Herald's week all turn over at midnight here. Default `America/New_York`. |
 
 ### The volume
@@ -94,6 +95,8 @@ the map for a bigger one keeps every pin where it was.
     MASTER_USERNAME=wosy MASTER_PASSWORD=somethinglong npm start
 
 Then open http://localhost:3000.
+
+On Windows, double-click `start-inn.cmd` instead: the first time it asks for the username and password you want.
 
 ## Added lately
 

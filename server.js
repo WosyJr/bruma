@@ -47,7 +47,7 @@ app.use((req, res, next) => {
     const flash = req.session.flash;
     req.session.flash = null;
     let ghostHtml = '';
-    if (req.method === 'GET' && (status || 200) === 200 && !opts.noGhost && !req.live) {
+    if (req.method === 'GET' && (status || 200) === 200 && !opts.noGhost && !req.live && !C.INN_ONLY) {
       const tok = require('./lib/town').ghostRoll(req.session);
       if (tok) ghostHtml = require('./lib/townviews').ghost(tok, req.session.csrf, req.user);
     }
@@ -65,6 +65,7 @@ app.use((req, res, next) => {
 });
 
 app.use(require('./lib/ledger').middleware);
+app.use(require('./lib/innonly').middleware);
 app.use(require('./lib/closure').middleware);
 
 app.use((req, res, next) => {
